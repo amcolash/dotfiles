@@ -4,15 +4,15 @@ set -euo pipefail
 echo
 echo "[+] Starting dotfiles bootstrap"
 
-if ! command -v git &> /dev/null; then
-  if command -v apt &> /dev/null; then
+if ! command -v git &>/dev/null; then
+  if command -v apt &>/dev/null; then
     echo "[*] Attempting to install git using apt..."
     sudo apt update
     sudo apt install -y git
-  elif command -v pacman &> /dev/null; then
+  elif command -v pacman &>/dev/null; then
     echo "[*] Attempting to install git using pacman..."
     sudo pacman -Sy --noconfirm git
-  elif command -v dnf &> /dev/null; then
+  elif command -v dnf &>/dev/null; then
     echo "[*] Attempting to install git using dnf..."
     sudo dnf install -y git
   else
@@ -23,7 +23,7 @@ fi
 
 # Try to locate brew in standard paths and set up the environment
 find_and_load_brew() {
-  if command -v brew &> /dev/null; then
+  if command -v brew &>/dev/null; then
     return 0
   fi
 
@@ -47,7 +47,7 @@ find_and_load_brew() {
 if find_and_load_brew; then
   echo "[✓] Homebrew is installed"
 else
-  read -p "[?] Homebrew appears to be missing, would you like to install it? [y/N] " install_brew < /dev/tty
+  read -p "[?] Homebrew appears to be missing, would you like to install it? [y/N] " install_brew </dev/tty
 
   if [[ "$install_brew" =~ ^[Yy]$ ]]; then
     curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh | bash
@@ -62,11 +62,11 @@ fi
 
 # Check for required programs before running script
 for cmd in unzip stow ssh-keygen whiptail; do
-  if ! command -v "$cmd" &> /dev/null; then
+  if ! command -v "$cmd" &>/dev/null; then
     echo "[!] Missing required command: $cmd"
 
     # Attempt to install the missing command with Homebrew if available
-    if command -v brew &> /dev/null; then
+    if command -v brew &>/dev/null; then
       echo "  [*] Attempting to install $cmd using Homebrew..."
 
       if [[ $cmd == "whiptail" ]]; then
@@ -130,17 +130,17 @@ else
   GITHUB_URL="https://github.com/settings/ssh/new"
   if [[ "$OSTYPE" == "darwin"* ]]; then
     open $GITHUB_URL
-  elif command -v brave-browser &> /dev/null; then
+  elif command -v brave-browser &>/dev/null; then
     brave-browser $GITHUB_URL &
-  elif command -v google-chrome &> /dev/null; then
+  elif command -v google-chrome &>/dev/null; then
     google-chrome $GITHUB_URL &
-  elif command -v firefox &> /dev/null; then
+  elif command -v firefox &>/dev/null; then
     firefox --new-window $GITHUB_URL &
   else
     echo "[*] Please add your SSH key manually to GitHub at $GITHUB_URL"
   fi
 
-  read -p "Press [enter] after adding your SSH key..." < /dev/tty
+  read -p "Press [enter] after adding your SSH key..." </dev/tty
 fi
 
 # 3. Clone dotfiles repo
@@ -173,33 +173,30 @@ else
   git submodule update
 fi
 
-# Define DOTFILES for the nixos-rebuild step below
-DOTFILES="$ROOT_DIR/dotfiles"
-
-# 4. Stow configs interactively
-echo
-bootstrap/bootstrap-stow.sh
-
-# 5. Load additional settings (cinnamon, dconf, etc.)
+# 4. Load settings, including apt/pacman (cinnamon, dconf, etc.)
 echo
 ./scripts/load.sh
+
+# 5. Stow configs interactively (after things may have been installed)
+echo
+bootstrap/bootstrap-stow.sh
 
 # 5. Prompt for nixos-rebuild
 if [[ -f /etc/NIXOS ]]; then
   echo
   echo "[*] Running nixos-rebuild"
+
+  DOTFILES="$ROOT_DIR/dotfiles"
   # write device name to a file for all nix builds (to optionally configure things as necessary)
-  cat /sys/class/dmi/id/product_name > "$DOTFILES/nixos/device.txt"
+  cat /sys/class/dmi/id/product_name >"$DOTFILES/nixos/device.txt"
   sudo nixos-rebuild -I nixos-config=nixos/configuration.nix boot
 fi
 
 echo
 echo "[✓] Bootstrap complete!"
 
-# Only prompt for reboot on NixOS
-if [[ -f /etc/NIXOS ]]; then
-  read -p "Would you like to reboot now? [y/N] " do_reboot < /dev/tty
-  if [[ "$do_reboot" =~ ^[Yy]$ ]]; then
-    sudo reboot now
-  fi
+# Prompt for reboot
+read -p "Would you like to reboot now? [y/N] " do_reboot </dev/tty
+if [[ "$do_reboot" =~ ^[Yy]$ ]]; then
+  sudo reboot now
 fi

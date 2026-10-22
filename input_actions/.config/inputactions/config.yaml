@@ -1,0 +1,16 @@
+# Add 3 finger swipe up/down to show kwin overview
+touchpad:
+  gestures:
+    - type: swipe
+      fingers: 3
+      direction: up
+
+      actions:
+        - plasma_shortcut: kwin,Overview
+
+    - type: swipe
+      fingers: 3
+      direction: down
+
+      actions:
+        - plasma_shortcut: kwin,Overview

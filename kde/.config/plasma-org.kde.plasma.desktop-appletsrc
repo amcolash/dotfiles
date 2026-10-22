@@ -38,8 +38,12 @@ systemFavorites=lock-screen\\,logout\\,save-session\\,switch-user\\,suspend\\,hi
 immutability=1
 plugin=org.kde.plasma.icontasks
 
+[Containments][23][Applets][26][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
 [Containments][23][Applets][26][Configuration][General]
-launchers=applications:brave-browser.desktop,applications:kitty.desktop,preferred://filemanager,applications:com.microsoft.VSCode.desktop,applications:godot.desktop,applications:brave-odheebnfoopplllgdhiikpefnihhieeh-Default.desktop,applications:brave-lfcegnpobjncbeohhpifkflhjhlgeinb-Default.desktop,applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop
+launchers=applications:brave-browser.desktop,applications:kitty.desktop,preferred://filemanager,applications:com.microsoft.VSCode.desktop,applications:godot.desktop,applications:brave-odheebnfoopplllgdhiikpefnihhieeh-Default.desktop,applications:brave-lfcegnpobjncbeohhpifkflhjhlgeinb-Default.desktop,applications:brave-diokmoldjbigghjlmdghfhkfbmgaigpl-Default.desktop,applications:brave-cinhimbnkkaeohfgghhklpknlkffjgod-Default.desktop,applications:org.kde.plasma-systemmonitor.desktop,applications:systemsettings.desktop
 
 [Containments][23][Applets][27]
 immutability=1
@@ -123,25 +127,37 @@ plugin=org.kde.plasma.battery
 immutability=1
 plugin=org.kde.plasma.brightness
 
+[Containments][23][Applets][28][Applets][68]
+immutability=1
+plugin=org.kde.plasma.mediacontroller
+
 [Containments][23][Applets][28][ConfigDialog]
 DialogHeight=630
 DialogWidth=810
 
 [Containments][23][Applets][28][General]
-extraItems=org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.volume
-hiddenItems=org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.volume
+extraItems=org.kde.kdeconnect,org.kde.plasma.cameraindicator,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.plasma.battery,org.kde.plasma.networkmanagement
+hiddenItems=org.kde.plasma.brightness,org.kde.plasma.clipboard,org.kde.plasma.volume,org.kde.plasma.bluetooth,org.kde.plasma.networkmanagement
 knownItems=org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.merkuro.contact.applet,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.volume
+shownItems=org.kde.plasma.battery
 
 [Containments][23][Applets][38]
 immutability=1
 plugin=org.kde.plasma.digitalclock
 
 [Containments][23][Applets][38][Configuration]
-popupHeight=400
+popupHeight=451
 popupWidth=560
 
 [Containments][23][Applets][38][Configuration][Appearance]
-fontWeight=400
+fontFamily=Noto Sans
+fontSize=14
+fontStyleName=Medium
+fontWeight=500
+
+[Containments][23][Applets][38][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
 
 [Containments][23][Applets][49]
 immutability=1
@@ -161,11 +177,15 @@ countryCode=US
 latitude=47.60621
 locationName=Seattle, Washington, United States
 longitude=-122.33207
-notificationSentKeys={"space-today:2026-10-17":1792255626924,"today:2026-10-17":1792255627159,"uv-today:2026-10-17":1792255627175}
-notificationSpaceWeatherLastDate=2026-10-17
-notificationSpaceWeatherLastKp=0.67
-notificationUvLastDate=2026-10-17
-notificationUvLastValue=1.25
+notificationSentKeys={"today:2026-10-18":1792347260222,"uv-today:2026-10-18":1792347260273,"space-today:2026-10-18":1792347260306,"today:2026-10-19":1792434573652,"uv-today:2026-10-19":1792434573711,"space-today:2026-10-19":1792434573731,"rain-start:1792728000000":1792598411387}
+notificationSpaceWeatherEnabled=false
+notificationSpaceWeatherLastDate=2026-10-19
+notificationSpaceWeatherLastKp=0.33
+notificationTodayEnabled=false
+notificationTomorrowEnabled=false
+notificationUvEnabled=false
+notificationUvLastDate=2026-10-19
+notificationUvLastValue=3.15
 precipitationUnit=in
 pressureUnit=inHg
 savedLocations=[{"name":"Seattle, Washington, United States","lat":47.60621,"lon":-122.33207,"altitude":56,"timezone":"America/Los_Angeles","countryCode":"US","starred":true}]
@@ -177,17 +197,6 @@ simplePanelDim=34
 temperatureUnit=F
 timezone=America/Los_Angeles
 windSpeedUnit=mph
-
-[Containments][23][Applets][51]
-immutability=1
-plugin=org.kde.plasma.powerusage
-
-[Containments][23][Applets][51][Configuration][ConfigDialog]
-DialogHeight=630
-DialogWidth=810
-
-[Containments][23][Applets][51][Configuration][General]
-fontColor=#232629
 
 [Containments][23][Applets][52]
 immutability=1
@@ -205,8 +214,38 @@ plugin=org.kde.plasma.panelspacer
 immutability=1
 plugin=org.kde.plasma.pager
 
+[Containments][23][Applets][66][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][23][Applets][66][Configuration][General]
+showWindowIcons=true
+
+[Containments][23][Applets][67]
+immutability=1
+plugin=org.kde.plasma.powerusage
+
+[Containments][23][Applets][67][Configuration]
+popupHeight=400
+popupWidth=560
+
+[Containments][23][Applets][67][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
+[Containments][23][Applets][67][Configuration][General]
+fontColor=#fcfcfc
+
+[Containments][23][Applets][69]
+immutability=1
+plugin=org.kde.plasma.marginsseparator
+
+[Containments][23][Applets][69][Configuration][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
 [Containments][23][General]
-AppletOrder=24;26;60;27;51;49;66;28;52;38
+AppletOrder=24;69;26;60;27;67;49;66;28;52;38
 
 [Containments][62]
 ItemGeometries-1694x1129=
@@ -223,6 +262,21 @@ wallpaperplugin=org.kde.image
 [Containments][62][Wallpaper][org.kde.image][General]
 Image=/home/amcolash/Pictures/Wallpapers/IMG_7426_02.jpg
 
+[Containments][70]
+ItemGeometries-1694x1129=
+ItemGeometriesHorizontal=
+activityId=ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca
+formfactor=0
+immutability=1
+lastScreen=1
+location=0
+plugin=org.kde.plasma.folder
+wallpaperplugin=org.kde.image
+
+[Containments][70][ConfigDialog]
+DialogHeight=630
+DialogWidth=810
+
 [ScreenMapping]
-itemsOnDisabledScreens=0,2ee399aa-2c66-415d-ba30-d7e3780f839a,9,desktop:/drag-race-design.kanvaz,desktop:/patch_wallpaper_blur.sh,desktop:/test.mmpz,desktop:/bw_darkmode_backup.patch,desktop:/Water Wings Test Windows,desktop:/CSR Racing - Gameplay Walkthrough Part 3 - Tier 1 (iOS\\, Android).mkv,desktop:/Water Wings Test Windows.zip,desktop:/sfx_tester.html,desktop:/TODO_MEDIA
-screenMapping=desktop:/brave-odheebnfoopplllgdhiikpefnihhieeh-Default.desktop,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/bw_darkmode_backup.patch,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/Water Wings Test Windows.zip,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/Water Wings Test Windows,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/drag-race-design.kanvaz,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/CSR Racing - Gameplay Walkthrough Part 3 - Tier 1 (iOS\\, Android).mkv,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/sfx_tester.html,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/test.mmpz,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/TODO_MEDIA,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/patch_wallpaper_blur.sh,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/stow_kde.sh,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/SC55_zzdenis_v0.5.sf2,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca
+itemsOnDisabledScreens=0,2ee399aa-2c66-415d-ba30-d7e3780f839a,9,desktop:/bw_darkmode_backup.patch,desktop:/sfx_tester.html,desktop:/Water Wings Test Windows,desktop:/CSR Racing - Gameplay Walkthrough Part 3 - Tier 1 (iOS\\, Android).mkv,desktop:/Water Wings Test Windows.zip,desktop:/test.mmpz,desktop:/patch_wallpaper_blur.sh,desktop:/TODO_MEDIA,desktop:/drag-race-design.kanvaz
+screenMapping=desktop:/less-tokens.md,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/drag-race-design.kanvaz,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/test.mmpz,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/SC55_zzdenis_v0.5.sf2,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/bw_darkmode_backup.patch,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/Water Wings Test Windows,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/patch_wallpaper_blur.sh,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/TODO_MEDIA,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/CSR Racing - Gameplay Walkthrough Part 3 - Tier 1 (iOS\\, Android).mkv,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca,desktop:/sfx_tester.html,0,ea8c5987-5f6f-40e0-bb20-e6f4ed5f1aca

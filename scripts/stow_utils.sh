@@ -7,10 +7,10 @@ TARGET_DIR="$HOME"
 
 get_stowable_packages() {
   local EXCLUDE_DIRS=("nixos" "bootstrap" "system" "templates" "scripts")
-  local COMMAND_DIR_MAP=("hyprland:hypr" "kitty:kitty" "cinnamon:spices" "waybar:waybar" "alacritty:alacritty")
+  local COMMAND_DIR_MAP=("hyprland:hypr" "kitty:kitty" "cinnamon:spices" "waybar:waybar" "alacritty:alacritty", "input_actions:inputactions")
 
   for item in "${COMMAND_DIR_MAP[@]}"; do
-    IFS=':' read -r cmd dir <<< "$item"
+    IFS=':' read -r cmd dir <<<"$item"
     if ! command -v "$cmd" >/dev/null 2>&1; then EXCLUDE_DIRS+=("$dir"); fi
   done
 
@@ -56,7 +56,7 @@ is_package_stowed() {
     if [[ -L "$target_dir" ]]; then
       local link_target="$(readlink "$target_dir")"
       if [[ "$link_target" == "$dir" ]] || [[ "$(readlink -f "$target_dir")" == "$dir" ]]; then
-        return 0  # Found at least one stowed directory
+        return 0 # Found at least one stowed directory
       fi
     fi
   done

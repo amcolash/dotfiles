@@ -4,7 +4,6 @@ blender
 brave-bin
 btrfs-assistant
 calibre
-chromium
 czkawka-gui
 darktable
 davinci-resolve
@@ -22,7 +21,6 @@ flatseal
 fontforge
 freecad
 fuse2
-gedit-plugins
 geoclue
 gimp
 gst-plugin-va
@@ -51,6 +49,8 @@ openscad
 paru
 pika-backup
 polyphone
+protontricks
+protonup-qt
 qsynth
 remmina
 renderdoc

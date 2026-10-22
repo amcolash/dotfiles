@@ -21,13 +21,13 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate=36,94,28
+BackgroundAlternate=45,120,32
 BackgroundNormal=41,44,48
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=73,236,40
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -37,11 +37,11 @@ ForegroundVisited=155,89,182
 [Colors:Complementary]
 BackgroundAlternate=30,87,116
 BackgroundNormal=32,35,38
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=73,236,40
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -51,11 +51,11 @@ ForegroundVisited=155,89,182
 [Colors:Header]
 BackgroundAlternate=32,35,38
 BackgroundNormal=41,44,48
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=73,236,40
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -77,13 +77,13 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [Colors:Selection]
-BackgroundAlternate=30,87,21
-BackgroundNormal=30,87,21
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+BackgroundAlternate=38,113,25
+BackgroundNormal=38,113,25
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=255,255,255
-ForegroundLink=26,85,15
+ForegroundLink=34,112,19
 ForegroundNegative=176,55,69
 ForegroundNeutral=198,92,0
 ForegroundNormal=255,255,255
@@ -93,11 +93,11 @@ ForegroundVisited=155,89,182
 [Colors:Tooltip]
 BackgroundAlternate=32,35,38
 BackgroundNormal=41,44,48
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=73,236,40
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -107,11 +107,11 @@ ForegroundVisited=155,89,182
 [Colors:View]
 BackgroundAlternate=29,31,34
 BackgroundNormal=20,22,24
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=47,153,26
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -121,11 +121,11 @@ ForegroundVisited=155,89,182
 [Colors:Window]
 BackgroundAlternate=41,44,48
 BackgroundNormal=32,35,38
-DecorationFocus=35,116,20
-DecorationHover=35,116,20
-ForegroundActive=35,116,20
+DecorationFocus=47,153,26
+DecorationHover=47,153,26
+ForegroundActive=47,153,26
 ForegroundInactive=161,169,177
-ForegroundLink=68,227,39
+ForegroundLink=73,236,40
 ForegroundNegative=218,68,83
 ForegroundNeutral=246,116,0
 ForegroundNormal=252,252,252
@@ -133,10 +133,10 @@ ForegroundPositive=39,174,96
 ForegroundVisited=155,89,182
 
 [General]
-AccentColor=35,116,20
+AccentColor=47,153,26
 ColorScheme=BreezeDark
 ColorSchemeHash=27363f5706202c1c8261fbda7381ddaab8ad48f3
-LastUsedCustomAccentColor=35,116,20
+LastUsedCustomAccentColor=47,153,26
 TerminalApplication=/home/amcolash/.local/kitty.app/bin/kitty
 TerminalService=kitty.desktop
 fixed=SauceCodePro Nerd Font Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1,,0,0
@@ -149,8 +149,29 @@ AnimationDurationFactor=0.75
 contrast=4
 frameContrast=0.2
 
+[KFileDialog Settings]
+Allow Expansion=false
+Automatically select filename extension=true
+Breadcrumb Navigation=true
+Decoration position=2
+Show Full Path=false
+Show Inline Previews=true
+Show Preview=false
+Show Speedbar=true
+Show hidden files=false
+Sort by=Date
+Sort directories first=true
+Sort hidden files last=false
+Sort reversed=false
+Speedbar Width=154
+View Style=DetailTree
+
 [Locale]
 BinaryUnitDialect=1
+
+[PreviewSettings]
+EnableRemoteFolderThumbnail=false
+MaximumRemoteSize=0
 
 [WM]
 activeBackground=39,44,49
