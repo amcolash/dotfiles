@@ -1,0 +1,16 @@
+[General]
+Version=202
+ViewPropsTimestamp=2026,10,17,0,21,4.805
+
+[IconsMode]
+PreviewSize=80
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=ffmpegthumbnailer,f3d-plugin-alembic,glycin-image-rs,appimagethumbnail,audiothumbnail,f3d-plugin-native,glycin-heif,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,f3d-plugin-draco,ebookthumbnail,exrthumbnail,f3d-plugin-assimp,fontthumbnail,FreeCAD,f3d-plugin-occt,imagethumbnail,jpegthumbnail,glycin-jxl,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,ffmpegthumbnailer-audio,renderdoc,glycin-svg,svgthumbnail,tiled,f3d-plugin-usd,f3d-plugin-vdb,ffmpegthumbs,f3d-plugin-hdf,gsf-office

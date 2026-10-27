@@ -7,7 +7,7 @@ TARGET_DIR="$HOME"
 
 get_stowable_packages() {
   local EXCLUDE_DIRS=("nixos" "bootstrap" "system" "templates" "scripts")
-  local COMMAND_DIR_MAP=("hyprland:hypr" "kitty:kitty" "cinnamon:spices" "waybar:waybar" "alacritty:alacritty", "input_actions:inputactions")
+  local COMMAND_DIR_MAP=("hyprland:hypr" "kitty:kitty" "cinnamon:spices" "waybar:waybar" "alacritty:alacritty" "input_actions:inputactions" "godot:godot")
 
   for item in "${COMMAND_DIR_MAP[@]}"; do
     IFS=':' read -r cmd dir <<<"$item"
