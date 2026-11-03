@@ -1,4 +1,5 @@
 arduino-ide-bin
+audacity4-bin
 brlaser
 bruno-bin
 fatrace

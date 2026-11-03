@@ -26,60 +26,62 @@ kitty_update() {
 
 # Mostly ChatGPT for this helper function
 stow_file() {
-  local stow_dir="$1"
-  local filename="$2"
+  local stow_package="$1"
+  local target_file="$2"
 
-  if [ -z "$stow_dir" ] || [ -z "$filename" ]; then
-    echo "Usage: stow_file <stow_dir> <filename>"
-    echo "  <stow_dir>: The directory inside your dotfiles repo where the file will be stowed (e.g., 'etc', 'home')."
-    echo "  <filename>: The absolute or relative path to the file you want to stow."
+  if [ -z "$stow_package" ] || [ -z "$target_file" ]; then
+    echo "Usage: stow_file <package_name> <target_file>"
+    echo "  Example: stow_file system /etc/default/limine"
     return 1
   fi
 
-  local absolute_filename
-  if [[ "$filename" == /* ]]; then
-    absolute_filename="$filename"
-  else
-    absolute_filename="$(realpath "$filename")"
+  local stow_bin
+  stow_bin="$(command -v stow)"
+  if [ -z "$stow_bin" ]; then
+    stow_bin="/home/linuxbrew/.linuxbrew/bin/stow"
   fi
 
-  if [ ! -f "$absolute_filename" ]; then
-    echo "Error: File not found: $absolute_filename"
+  if [ ! -x "$stow_bin" ]; then
+    echo "Error: stow binary not found."
     return 1
   fi
 
-  local relative_path_in_stow_dir
-  local parent_dir_of_file="$(dirname "$absolute_filename")"
+  local dotfiles_root="${DOTFILES:-$HOME/Github/dotfiles}"
 
-  # Determine the relative path of the file within its original parent directory
-  if [[ "$parent_dir_of_file" == "/" ]]; then
-    relative_path_in_stow_dir="$(basename "$absolute_filename")"
-  else
-    relative_path_in_stow_dir="$(realpath --relative-to="$parent_dir_of_file" "$absolute_filename")"
+  # Resolve absolute path
+  local abs_file
+  abs_file="$(realpath -m "$target_file")"
+
+  if [ ! -f "$abs_file" ]; then
+    echo "Error: Target file not found: $abs_file"
+    return 1
   fi
 
-  local destination_path="$DOTFILES/$stow_dir/$parent_dir_of_file/$relative_path_in_stow_dir"
-  local destination_parent_dir="$(dirname "$destination_path")"
+  # Strip leading slash to build a clean relative path inside the package
+  local rel_path="${abs_file#/}"
+  local dest_path="$dotfiles_root/$stow_package/$rel_path"
+  local dest_dir="$(dirname "$dest_path")"
 
-  echo "Moving '$absolute_filename' to '$destination_path'..."
-
-  # Create the necessary directory structure in the dotfiles repo
-  mkdir -p "$destination_parent_dir" || {
-    echo "Error: Could not create directory '$destination_parent_dir'"
+  echo "Preparing destination: $dest_dir"
+  mkdir -p "$dest_dir" || {
+    echo "Error creating directory $dest_dir"
     return 1
   }
 
-  # Move the file using sudo
-  sudo mv "$absolute_filename" "$destination_path" || {
-    echo "Error: Could not move file '$absolute_filename' to '$destination_path'"
+  echo "Moving '$abs_file' to '$dest_path'..."
+  sudo mv "$abs_file" "$dest_path" || {
+    echo "Error moving file"
     return 1
   }
 
-  echo "Running 'stow' on '$stow_dir'..."
-  sudo stow -d "$DOTFILES" -t / "$stow_dir" || {
-    echo "Error: Stow failed for '$stow_dir'"
+  # Fix ownership so git operations work without sudo
+  sudo chown -R "$(id -un):$(id -gn)" "$dotfiles_root/$stow_package"
+
+  echo "Restoring symlink via GNU Stow targeting '/'..."
+  sudo "$stow_bin" -d "$dotfiles_root" -t / "$stow_package" || {
+    echo "Error: Stow symlinking failed"
     return 1
   }
 
-  echo "Successfully stowed '$absolute_filename' to '$DOTFILES/$stow_dir' and created symlink."
+  echo "Successfully stowed: $abs_file -> $(readlink -f "$abs_file")"
 }

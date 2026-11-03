@@ -1,6 +1,8 @@
 android-studio
 appimageupdatetool
+chimpstackr
 cura
+kanvaz
 mqtt-explorer**
 musescore
 nrf-connect

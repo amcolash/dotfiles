@@ -8,4 +8,4 @@ krunner_shellEnabled=false
 locationsEnabled=false
 
 [Plugins][Favorites]
-plugins=krunner_sessions,krunner_powerdevil,krunner_systemsettings,krunner_services
+plugins=krunner_sessions,krunner_powerdevil,krunner_services,krunner_systemsettings

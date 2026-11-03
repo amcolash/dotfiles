@@ -17,7 +17,7 @@ interface/editor/localization/localize_settings = true
 interface/editor/docks/dock_tab_style = 0
 interface/editor/docks/bottom_dock_tab_style = 0
 interface/editor/localization/ui_layout_direction = 0
-interface/editor/appearance/display_scale = 5
+interface/editor/appearance/display_scale = 2
 interface/editor/appearance/custom_display_scale = 1.0
 interface/editor/appearance/editor_screen = -5
 interface/editor/input/tablet_driver = -1
@@ -335,6 +335,7 @@ _project_settings_advanced_mode = false
 _export_template_download_directory = ""
 _default_feature_profile = ""
 _script_setup_templates_dictionary = {
+"Button": "0NodeDefault",
 "Control": "0NodeDefault",
 "Label": "0NodeDefault",
 "PanelContainer": "0NodeDefault"
@@ -358,7 +359,7 @@ gdquest_gdscript_formatter/lint_ignored_rules = ""
 gdquest_gdscript_formatter/format_on_save_ignored_directories = PackedStringArray("addons/")
 gdquest_gdscript_formatter/shortcut = SubResource("Shortcut_37gen")
 interface/theme/custom_color_picker_presets = PackedColorArray(0.21960784, 0.8509804, 0.8509804, 1, 0.9607843, 0.77254903, 0.09411765, 1, 0.21176471, 0.827451, 0.4117647, 1, 0.87058824, 0.5882353, 0.19215687, 1, 0.9019608, 0.22352941, 0.27450982, 1, 0.2901961, 0.30980393, 0.3254902, 1, 0.078431375, 0.09411765, 0.1254902, 1, 0.105882354, 0.105882354, 0.11764706, 1, 0.41568628, 0.43529412, 0.47058824, 1, 0.9411765, 0.95686275, 0.972549, 1, 0.5921569, 0.63529414, 0.6901961, 1)
-addons/ci_monitor/last_notified_run_id = 40105482590
+addons/ci_monitor/last_notified_run_id = 41156024793
 addons/ci_monitor/last_notified_conclusion = "success"
 shortcuts = []
 builtin_action_overrides = []

@@ -1,0 +1,15 @@
+ESP_PATH="/boot"
+
+# Base system flags, root volume and swap partition
+KERNEL_CMDLINE[default]="quiet nowatchdog splash rw"
+KERNEL_CMDLINE[default]+=" rootflags=subvol=/@ root=UUID=11752c41-f912-46c0-9ba3-dc6eb7c4816b"
+KERNEL_CMDLINE[default]+=" resume=UUID=83c2d287-6496-4f0a-9307-086be53ca47d"
+
+# and ACPI power/sleep parameters
+KERNEL_CMDLINE[default]+=" cpuidle.governor=teo acpi.ec_no_wakeup=1"
+
+# AMD GPU fixes
+#KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10 pm_async=0"
+KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10"
+
+BOOT_ORDER="*, *lts, *fallback, Snapshots"
