@@ -31,6 +31,7 @@ stow_file() {
 
   if [ -z "$stow_package" ] || [ -z "$target_file" ]; then
     echo "Usage: stow_file <package_name> <target_file>"
+    echo "  Example: stow_file kde ~/.config/kwinrc"
     echo "  Example: stow_file system /etc/default/limine"
     return 1
   fi
@@ -40,27 +41,48 @@ stow_file() {
   if [ -z "$stow_bin" ]; then
     stow_bin="/home/linuxbrew/.linuxbrew/bin/stow"
   fi
-
   if [ ! -x "$stow_bin" ]; then
     echo "Error: stow binary not found."
     return 1
   fi
 
   local dotfiles_root="${DOTFILES:-$HOME/Github/dotfiles}"
-
-  # Resolve absolute path
   local abs_file
   abs_file="$(realpath -m "$target_file")"
-
   if [ ! -f "$abs_file" ]; then
     echo "Error: Target file not found: $abs_file"
     return 1
   fi
 
-  # Strip leading slash to build a clean relative path inside the package
-  local rel_path="${abs_file#/}"
+  # Determine stow target and relative path based on location
+  local stow_target
+  local rel_path
+  if [[ "$abs_file" == "$HOME"* ]]; then
+    stow_target="$HOME"
+    # Strip $HOME/ from the beginning of the path
+    rel_path="${abs_file#"$HOME"/}"
+  else
+    stow_target="/"
+    # Strip leading / for system-level files
+    rel_path="${abs_file#/}"
+  fi
+
   local dest_path="$dotfiles_root/$stow_package/$rel_path"
-  local dest_dir="$(dirname "$dest_path")"
+  local dest_dir
+  dest_dir="$(dirname "$dest_path")"
+  local target_dir
+  target_dir="$(dirname "$abs_file")"
+
+  # Sudo checks
+  local mv_sudo=""
+  if [ ! -w "$abs_file" ] || [ ! -w "$target_dir" ]; then
+    mv_sudo="sudo"
+  fi
+
+  local stow_sudo=""
+  if [ ! -w "$target_dir" ]; then
+    stow_sudo="sudo"
+  fi
 
   echo "Preparing destination: $dest_dir"
   mkdir -p "$dest_dir" || {
@@ -69,16 +91,17 @@ stow_file() {
   }
 
   echo "Moving '$abs_file' to '$dest_path'..."
-  sudo mv "$abs_file" "$dest_path" || {
+  $mv_sudo mv "$abs_file" "$dest_path" || {
     echo "Error moving file"
     return 1
   }
 
-  # Fix ownership so git operations work without sudo
-  sudo chown -R "$(id -un):$(id -gn)" "$dotfiles_root/$stow_package"
+  if [ -n "$mv_sudo" ]; then
+    sudo chown -R "$(id -un):$(id -gn)" "$dotfiles_root/$stow_package"
+  fi
 
-  echo "Restoring symlink via GNU Stow targeting '/'..."
-  sudo "$stow_bin" -d "$dotfiles_root" -t / "$stow_package" || {
+  echo "Restoring symlink via GNU Stow targeting '$stow_target'..."
+  $stow_sudo "$stow_bin" -d "$dotfiles_root" -t "$stow_target" "$stow_package" || {
     echo "Error: Stow symlinking failed"
     return 1
   }

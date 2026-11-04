@@ -2,12 +2,10 @@
 Id_1=6ee64d28-ac2c-4f1a-9ba8-ae9cd49eec74
 Id_2=99152b92-2419-47a1-bbc3-9d8da3acc6d1
 Id_3=9ca3cc04-6bcb-4759-9bcc-4664d9283721
-Id_4=2542afdc-d4f1-4172-91ee-83bf010c6d71
-Id_5=b1b7004d-5bec-4330-aa48-71401da4da84
+Id_4=d2983bff-8a97-488f-b322-7d92f2885762
 Name_3=undefined
 Name_4=undefined
-Name_5=undefined
-Number=5
+Number=4
 Rows=1
 
 [Effect-blurplus]
@@ -243,6 +241,10 @@ tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"wi
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
+[Tiling][d2983bff-8a97-488f-b322-7d92f2885762][8f78820a-4cd0-4662-b1d0-f57cda730d6f]
+padding=4
+tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
+
 [Tiling][d8cbf2b4-f44d-4199-8b6d-55884ccbc427][a3d912da-7b56-4307-b2ac-cb8fdc4ecd89]
 padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
@@ -296,7 +298,7 @@ padding=4
 tiles={"layoutDirection":"horizontal","tiles":[{"width":0.25},{"width":0.5},{"width":0.25}]}
 
 [Xwayland]
-Scale=1
+Scale=1.7
 
 [org.kde.kdecoration2]
 ButtonsOnLeft=M
