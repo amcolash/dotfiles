@@ -1,13 +1,15 @@
 arduino-ide-bin
-audacity4-bin
+audacity-bin
 brlaser
 bruno-bin
+effectcraft-bin
 fatrace
 hourglass
 inputactions-kwin
 koi-git
 kwin-effects-glass-git
 nixd
+photocraft-bin
 rustdesk-bin
 steamcmd
 ttf-ms-fonts

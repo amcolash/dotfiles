@@ -9,7 +9,7 @@ KERNEL_CMDLINE[default]+=" resume=UUID=83c2d287-6496-4f0a-9307-086be53ca47d"
 KERNEL_CMDLINE[default]+=" cpuidle.governor=teo acpi.ec_no_wakeup=1"
 
 # AMD GPU fixes
-#KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10 pm_async=0"
-KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10"
+KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10 pm_async=0"
+#KERNEL_CMDLINE[default]+=" amdgpu.dcdebugmask=0x10"
 
 BOOT_ORDER="*, *lts, *fallback, Snapshots"

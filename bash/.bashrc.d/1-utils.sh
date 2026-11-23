@@ -1,6 +1,9 @@
 # enable color support of ls and also add handy aliases
 if [ -x /usr/bin/dircolors ]; then
   test -r ~/.dircolors && eval "$(dircolors -b ~/.dircolors)" || eval "$(dircolors -b)"
+  # Override default black-background orphan/missing symlink colors (40;31;01)
+  # with white text on theme red (41) so it stays consistent on light and dark themes
+  LS_COLORS="${LS_COLORS}:or=41;38;2;255;255;255:mi=41;38;2;255;255;255:"
   # alias ls="ls --color=auto"
   #alias dir="dir --color=auto"
   #alias vdir="vdir --color=auto"

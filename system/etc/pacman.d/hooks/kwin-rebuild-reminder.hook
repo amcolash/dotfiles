@@ -1,0 +1,9 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = kwin
+
+[Action]
+Description = Checking KWin status...
+When = PostTransaction
+Exec = /usr/bin/bash -c 'echo -e "\n\033[1;31m********************************************************\n* KWIN UPDATED: You MUST rebuild inputactions-kwin and kwin-effects-glass-git! *\n* Run: paru -S --rebuild inputactions-kwin kwin-effects-glass-git             *\n********************************************************\033[0m\n"'

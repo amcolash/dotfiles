@@ -1,0 +1,13 @@
+# Service to restart fprintd after suspend/hibernate to hopefully fix some issues with resume
+
+[Unit]
+Description=Restart fprintd on wake/resume
+After=suspend.target hibernate.target suspend-then-hibernate.target hybrid-sleep.target
+
+[Service]
+Type=oneshot
+ExecStartPre=/usr/bin/sleep 2
+ExecStart=/usr/bin/systemctl restart fprintd.service
+
+[Install]
+WantedBy=suspend.target hibernate.target suspend-then-hibernate.target hybrid-sleep.target

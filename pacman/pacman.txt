@@ -1,12 +1,10 @@
 amdgpu_top
-audacity
 blender
 brave-bin
 btrfs-assistant
 calibre
 czkawka-gui
 darktable
-davinci-resolve
 discord
 docker
 docker-buildx
@@ -34,7 +32,7 @@ kicad
 kicad-library
 kicad-library-3d
 kitty-terminfo
-lact
+lemonade-server
 libxml2-legacy
 linssid
 lmms
@@ -51,6 +49,7 @@ pika-backup
 polyphone
 protontricks
 protonup-qt
+qemu-base
 qsynth
 remmina
 renderdoc
@@ -58,6 +57,7 @@ rustup
 shelly-flatpak-backend
 signal-desktop
 solaar
+sshfs
 steam
 steam-devices
 surge-xt

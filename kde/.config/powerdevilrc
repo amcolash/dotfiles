@@ -4,7 +4,7 @@ PowerProfile=balanced
 [AC][SuspendAndShutdown]
 InhibitLidActionWhenExternalMonitorPresent=false
 PowerButtonAction=1
-SleepMode=3
+SleepMode=2
 
 [Battery][Display]
 DimDisplayIdleTimeoutSec=60

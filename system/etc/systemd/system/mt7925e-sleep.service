@@ -1,0 +1,21 @@
+# Fix hibernation resume issues from the mt7925 chip
+
+[Unit]
+Description=Manage MediaTek Wi-Fi around suspend and hibernate
+Before=sleep.target suspend.target hibernate.target suspend-then-hibernate.target
+StopWhenUnneeded=yes
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# Runs before sleep/hibernate - clear RAM cache, then turn off radios
+ExecStart=/bin/sh -c 'sync; echo 3 > /proc/sys/vm/drop_caches'
+ExecStart=/usr/bin/nmcli radio wifi off
+ExecStart=/usr/bin/modprobe -r mt7925e
+
+# Runs on wake/resume when sleep.target ends - turn radios back on
+ExecStop=/usr/bin/modprobe mt7925e
+ExecStop=/usr/bin/nmcli radio wifi on
+
+[Install]
+WantedBy=sleep.target suspend.target hibernate.target suspend-then-hibernate.target
