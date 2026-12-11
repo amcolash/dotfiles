@@ -24,8 +24,19 @@ for file in $(cat files.txt); do
   # make the directory if it doesn't exist
   sudo mkdir -p "$(dirname "$file")"
 
+  # if target is a symlink, remove it first so cp doesn't follow it
+  if [ -L "$file" ]; then
+    sudo rm -f "$file"
+  fi
+
   # copy the file
-  sudo cp $local_file $file
+  sudo cp "$local_file" "$file"
 done
+
+# Enable keylightc service
+if [ -f "/etc/systemd/system/keylightc.service" ] && command -v keylightc >/dev/null 2>&1; then
+  sudo systemctl daemon-reload
+  sudo systemctl reenable --now keylightc.service
+fi
 
 popd > /dev/null

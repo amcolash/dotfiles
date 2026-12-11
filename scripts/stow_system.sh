@@ -119,16 +119,6 @@ post_stow_services() {
   sudo systemctl daemon-reload 2>/dev/null || true
   systemctl --user daemon-reload 2>/dev/null || true
 
-  # Keylightc
-  if [ -L "/usr/lib/systemd/system/keylightc.service" ]; then
-    if command -v keylightc >/dev/null 2>&1; then
-      sudo systemctl --system enable --now keylightc 2>/dev/null || true
-      echo "  [✓] Enabled keylightc.service"
-    else
-      echo "  [!] keylightc binary not found, skipping service enable"
-    fi
-  fi
-
   # Flatpak timers
   if [ -L "/etc/systemd/system/update-system-flatpaks.timer" ]; then
     sudo systemctl --system enable --now update-system-flatpaks.timer 2>/dev/null || true
